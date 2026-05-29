@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login System</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .container{
+            width: 350px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+            text-align: center;
+        }
+
+        h2{
+            margin-bottom: 20px;
+        }
+
+        input{
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button{
+            width: 95%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background: #0056b3;
+        }
+
+        .logout-btn{
+            background: red;
+        }
+
+        .logout-btn:hover{
+            background: darkred;
+        }
+
+        a{
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        p{
+            margin-top: 15px;
+        }
+
+        .dashboard{
+            display: none;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- Registration Form -->
+
+    <div class="container" id="registerBox">
+
+        <h2>User Registration</h2>
+
+        <form id="registerForm">
+
+            <input type="text" id="regUsername" placeholder="Enter Username" required>
+
+            <input type="email" id="regEmail" placeholder="Enter Email" required>
+
+            <input type="password" id="regPassword" placeholder="Enter Password" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="#" onclick="showLogin()">Login</a>
+        </p>
+
+    </div>
+
+    <!-- Login Form -->
+
+    <div class="container" id="loginBox" style="display:none;">
+
+        <h2>User Login</h2>
+
+        <form id="loginForm">
+
+            <input type="text" id="loginUsername" placeholder="Enter Username" required>
+
+            <input type="password" id="loginPassword" placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="#" onclick="showRegister()">Register</a>
+        </p>
+
+    </div>
+
+    <!-- Dashboard -->
+
+    <div class="container dashboard" id="dashboard">
+
+        <h1>Welcome User</h1>
+
+        <p>Login Successful</p>
+
+        <button class="logout-btn" onclick="logout()">Logout</button>
+
+    </div>
+
+    <script>
+
+        // Show Login Form
+        function showLogin(){
+
+            document.getElementById("registerBox").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+
+        }
+
+        // Show Register Form
+        function showRegister(){
+
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("registerBox").style.display = "block";
+
+        }
+
+        // Registration
+        document.getElementById("registerForm").addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            let username = document.getElementById("regUsername").value;
+            let email = document.getElementById("regEmail").value;
+            let password = document.getElementById("regPassword").value;
+
+            // Input Validation
+            if(password.length < 6){
+
+                alert("Password must be at least 6 characters");
+                return;
+
+            }
+
+            // Store Data
+            localStorage.setItem("username", username);
+            localStorage.setItem("email", email);
+            localStorage.setItem("password", password);
+
+            alert("Registration Successful");
+
+            showLogin();
+
+        });
+
+        // Login
+        document.getElementById("loginForm").addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            let username = document.getElementById("loginUsername").value;
+            let password = document.getElementById("loginPassword").value;
+
+            let storedUser = localStorage.getItem("username");
+            let storedPass = localStorage.getItem("password");
+
+            if(username === storedUser && password === storedPass){
+
+                document.getElementById("loginBox").style.display = "none";
+                document.getElementById("dashboard").style.display = "block";
+
+            }
+            else{
+
+                alert("Invalid Username or Password");
+
+            }
+
+        });
+
+        // Logout
+        function logout(){
+
+            document.getElementById("dashboard").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>
